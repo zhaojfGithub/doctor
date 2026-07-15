@@ -1,0 +1,6 @@
+{
+  "name": "输注监控医生端",
+  "description": "输注监控医生端原生Android应用，支持实时状态查看、异常报警、分类过滤和搜索功能。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

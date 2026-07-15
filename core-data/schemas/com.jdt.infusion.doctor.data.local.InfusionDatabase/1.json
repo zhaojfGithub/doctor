@@ -1,0 +1,337 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "e09a87f67c837b94096cbe58f5569629",
+    "entities": [
+      {
+        "tableName": "infusion_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `inpatientNumber` TEXT NOT NULL, `patientName` TEXT NOT NULL, `gender` TEXT, `age` INTEGER, `wardId` TEXT NOT NULL, `wardName` TEXT NOT NULL, `bedNumber` TEXT NOT NULL, `doctorName` TEXT, `deviceType` TEXT, `pumpAlias` TEXT, `productNumber` TEXT, `medicineName` TEXT, `prescriptionText` TEXT, `punctureMethod` TEXT, `status` TEXT NOT NULL, `alarmType` TEXT NOT NULL, `alarmProcessingStatus` TEXT NOT NULL, `volumeTotal` REAL NOT NULL, `volumeInfused` REAL NOT NULL, `infusionRate` REAL NOT NULL, `batteryLevel` INTEGER NOT NULL, `signalStrength` INTEGER NOT NULL, `runningPressure` REAL, `isHomeCare` INTEGER NOT NULL, `isPatientAbnormal` INTEGER NOT NULL, `isDeviceBound` INTEGER NOT NULL, `hasDeviceConflict` INTEGER NOT NULL, `startTime` INTEGER, `lastUpdateTime` INTEGER NOT NULL, `dataConnectionStatus` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inpatientNumber",
+            "columnName": "inpatientNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientName",
+            "columnName": "patientName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gender",
+            "columnName": "gender",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "age",
+            "columnName": "age",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "wardId",
+            "columnName": "wardId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wardName",
+            "columnName": "wardName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bedNumber",
+            "columnName": "bedNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "doctorName",
+            "columnName": "doctorName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceType",
+            "columnName": "deviceType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pumpAlias",
+            "columnName": "pumpAlias",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "productNumber",
+            "columnName": "productNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "medicineName",
+            "columnName": "medicineName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "prescriptionText",
+            "columnName": "prescriptionText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "punctureMethod",
+            "columnName": "punctureMethod",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alarmType",
+            "columnName": "alarmType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alarmProcessingStatus",
+            "columnName": "alarmProcessingStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "volumeTotal",
+            "columnName": "volumeTotal",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "volumeInfused",
+            "columnName": "volumeInfused",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "infusionRate",
+            "columnName": "infusionRate",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batteryLevel",
+            "columnName": "batteryLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "signalStrength",
+            "columnName": "signalStrength",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runningPressure",
+            "columnName": "runningPressure",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "isHomeCare",
+            "columnName": "isHomeCare",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isPatientAbnormal",
+            "columnName": "isPatientAbnormal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDeviceBound",
+            "columnName": "isDeviceBound",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasDeviceConflict",
+            "columnName": "hasDeviceConflict",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startTime",
+            "columnName": "startTime",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastUpdateTime",
+            "columnName": "lastUpdateTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataConnectionStatus",
+            "columnName": "dataConnectionStatus",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_infusion_records_wardId",
+            "unique": false,
+            "columnNames": [
+              "wardId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_infusion_records_wardId` ON `${TABLE_NAME}` (`wardId`)"
+          },
+          {
+            "name": "index_infusion_records_bedNumber",
+            "unique": false,
+            "columnNames": [
+              "bedNumber"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_infusion_records_bedNumber` ON `${TABLE_NAME}` (`bedNumber`)"
+          },
+          {
+            "name": "index_infusion_records_status",
+            "unique": false,
+            "columnNames": [
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_infusion_records_status` ON `${TABLE_NAME}` (`status`)"
+          },
+          {
+            "name": "index_infusion_records_alarmType",
+            "unique": false,
+            "columnNames": [
+              "alarmType"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_infusion_records_alarmType` ON `${TABLE_NAME}` (`alarmType`)"
+          },
+          {
+            "name": "index_infusion_records_lastUpdateTime",
+            "unique": false,
+            "columnNames": [
+              "lastUpdateTime"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_infusion_records_lastUpdateTime` ON `${TABLE_NAME}` (`lastUpdateTime`)"
+          }
+        ]
+      },
+      {
+        "tableName": "telemetry_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `infusionRecordId` TEXT NOT NULL, `receivedAt` INTEGER NOT NULL, `remainingVolume` REAL NOT NULL, `infusedVolume` REAL NOT NULL, `batteryLevel` INTEGER NOT NULL, `infusionRate` REAL NOT NULL, `runningPressure` REAL, `signalStrength` INTEGER NOT NULL, `reminderText` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "infusionRecordId",
+            "columnName": "infusionRecordId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "receivedAt",
+            "columnName": "receivedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remainingVolume",
+            "columnName": "remainingVolume",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "infusedVolume",
+            "columnName": "infusedVolume",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batteryLevel",
+            "columnName": "batteryLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "infusionRate",
+            "columnName": "infusionRate",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runningPressure",
+            "columnName": "runningPressure",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "signalStrength",
+            "columnName": "signalStrength",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reminderText",
+            "columnName": "reminderText",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_telemetry_records_infusionRecordId",
+            "unique": false,
+            "columnNames": [
+              "infusionRecordId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_telemetry_records_infusionRecordId` ON `${TABLE_NAME}` (`infusionRecordId`)"
+          },
+          {
+            "name": "index_telemetry_records_receivedAt",
+            "unique": false,
+            "columnNames": [
+              "receivedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_telemetry_records_receivedAt` ON `${TABLE_NAME}` (`receivedAt`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e09a87f67c837b94096cbe58f5569629')"
+    ]
+  }
+}
